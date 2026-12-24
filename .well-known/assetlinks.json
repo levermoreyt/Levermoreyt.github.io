@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.levermoreyt.twa",
+        "sha256_cert_fingerprints": ["0B:2E:2E:03:62:DA:D4:4E:36:6A:93:DF:42:A7:4C:00:FA:5B:3A:20:E2:E6:F1:B4:4C:CC:9F:20:A6:7A:AC:4D"]
+      }
+    }]
