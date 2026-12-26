@@ -174,13 +174,15 @@ const X='http://www.w3.org/2000/svg',U=s=>`url("data:image/svg+xml,${encodeURICo
  stops=a=>a.map((c,i)=>`<stop offset="${i/(a.length-1)}" stop-color="${c}"/>`).join(''),
  V=(...a)=>U(`<svg xmlns="${X}" width="40" height="40" preserveAspectRatio="none" viewBox="0 0 40 40"><defs><linearGradient id="g" x2="0" y2="1">${stops(a)}</linearGradient></defs><rect width="40" height="40" fill="url(#g)"/></svg>`),
  O=(cy,...a)=>U(`<svg xmlns="${X}" width="40" height="40" preserveAspectRatio="none" viewBox="0 0 40 40"><defs><radialGradient id="g" cy="${cy}" r=".75">${stops(a)}</radialGradient></defs><rect width="40" height="40" fill="url(#g)"/></svg>`),
+ dim=(c,k)=>'#'+c.slice(1).match(/../g).map(h=>Math.round(parseInt(h,16)*k).toString(16).padStart(2,'0')).join(''),
+ B=c=>V(c,dim(c,.8)), // plain areas get repainted too, a slight gradient does not
  INK='#3a1608',HOT='#ffb13d',CREAM='#fff1dc',LINE='#7d4346',
  // fill: only a background; box: background plus border; both can also paint the text
  lay=(im,cl)=>`background-color:transparent!important;background-image:${im.join(',')}!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:0 0!important;background-origin:${cl.map(c=>c==='text'?'padding-box':c).join(',')}!important;-webkit-background-clip:${cl.join(',')}!important;background-clip:${cl.join(',')}!important;`,
- fill=f=>lay([f],['border-box']),box=(f,b)=>lay([f,F(b)],['padding-box','border-box'])+'border-color:transparent!important;',
- inkbox=(t,f,b)=>lay([F(t),f,F(b)],['text','padding-box','border-box'])+'border-color:transparent!important;color:transparent!important;',
- inkfill=(t,f)=>lay([F(t),f],['text','border-box'])+'color:transparent!important;',
- say=t=>lay([F(t)],['text'])+'color:transparent!important;';
+ fill=f=>lay([f],['border-box']),box=(f,b)=>lay([f,B(b)],['padding-box','border-box'])+'border-color:transparent!important;',
+ inkbox=(t,f,b)=>lay([B(t),f,B(b)],['text','padding-box','border-box'])+'border-color:transparent!important;color:transparent!important;',
+ inkfill=(t,f)=>lay([B(t),f],['text','border-box'])+'color:transparent!important;',
+ say=t=>lay([V(t,dim(t,.86))],['text'])+'color:transparent!important;';
 const gold=V('#ffd070','#ffad38','#f7962a'),panel=V('#5c2f3e','#3a1a27'),row=V('#53293a','#3d1d29'),pick=V('#74404a','#532834'),mint=V('#8cebd2','#49b89d'),bar=(a,b)=>V(a,b,b);
 const css=`
 .sam{--dim:#fbe6d4}.sam *{text-shadow:none!important}
@@ -188,13 +190,13 @@ const css=`
 .sam .btn:not(.alt):not(:disabled){${inkbox(INK,gold,'#7a3413')}box-shadow:0 4px 0 #a84f17}
 .sam .btn:not(.alt):not(:disabled):active{box-shadow:0 1px 0 #a84f17}
 .sam .btn.alt{${box(pick,'#2f121b')}box-shadow:none}
-.sam .btn:disabled{${box(F('#4c2c36'),'#33171f')}color:#fff1dc;opacity:.62;box-shadow:none}
-.sam .chip,.sam .rb{${box(F('#2a1420',.86),LINE)}box-shadow:none}
+.sam .btn:disabled{${box(V('#5a3644','#40222d'),'#33171f')}color:#fff1dc;opacity:.7;box-shadow:none}
+.sam .chip,.sam .rb{box-shadow:none}
 .sam #title p{${fill(F('#2a1420'))}}
-.sam #lifts button{${box(F('#2a1420',.9),LINE)}}.sam #lifts button[aria-pressed=true]{${box(F('#4d2430'),HOT)}}
+.sam #lifts button[aria-pressed=true]{${box(V('#5d2f3c','#40202b'),HOT)}}
 .sam nav{${fill(V('#3a1c28','#241019'))}}
 .sam nav button[aria-current=true]{${inkfill(INK,V('#ffd070','#ffa935'))}box-shadow:none}
-.sam nav .dot::after{${fill(F('#5fd0b4'))}}
+.sam nav .dot::after{${fill(mint)}}
 .sam #sheet{${fill(O('0','#4a2431','#2a1420'))}}
 .sam #sheet h3,.sam #coach b{${say('#ffcf80')}}
 .sam .pick b,.sam #relics span{${say(HOT)}}
@@ -202,40 +204,43 @@ const css=`
 .sam .row,.sam #card{${box(row,'#6b3a42')}box-shadow:none}
 .sam .bar{${fill(F('#2a1420'))}box-shadow:none}
 .sam .bar i{${fill(bar('#a5e8d8','#5fd0b4'))}}.sam #hpb{${fill(bar('#ffab9b','#ff6a55'))}}.sam #boss i{${fill(bar('#ffd28f','#ffb13d'))}}
-.sam .node{${box(V('#6d3843','#4d2430'),LINE)}box-shadow:none}
-.sam .node em{${fill(F('#2a1420'))}}
-.sam .node.lock{${box(F('#38202b'),'#5a3540')}color:#fff1dc}.sam .node.lock svg,.sam .node.lock em{opacity:.5}
-.sam .node.can{${box(V('#b5603a','#7c3b2a'),HOT)}}
-.sam .node.max{${box(mint,'#5fd0b4')}}
-.sam .cols button{${fill(F('#42202c'))}}.sam .cols button[aria-pressed=true]{${inkfill(INK,F(HOT))}}
+.sam .node{--f:${V('#6d3843','#4d2430')};${box(V('#6d3843','#4d2430'),LINE)}box-shadow:none}
+.sam .node.sel{outline:none}.sam .node.sel,.sam .node.sel.max{border-width:4px;background-image:var(--f),${B(CREAM)}!important}
+.sam .node.lock{--f:${V('#40242f','#2d1821')};${box(V('#40242f','#2d1821'),'#5a3540')}color:#fff1dc}.sam .node.lock canvas,.sam .node.lock em{opacity:.5}
+.sam .node.can{--f:${V('#b5603a','#7c3b2a')};${box(V('#b5603a','#7c3b2a'),HOT)}}
+.sam .node.max{--f:${mint};${box(mint,'#5fd0b4')}}
+.sam .cols button{${fill(V('#53293a','#3a1a26'))}}.sam .cols button[aria-pressed=true]{${inkfill(INK,gold)}}
 .sam #modal{${fill(F('#1a0a12',.8))}}
 .sam #modal>div,.sam #coach{${box(panel,HOT)}box-shadow:none}
 .sam .pick{${box(pick,'#92585f')}box-shadow:none}
-.sam .pick[data-a=evolve]{${box(F('#8a4630'),HOT)}}
-.sam textarea{${box(F('#2a1420'),LINE)}}
-.sam .worn{${inkfill('#12352d',F('#49b89d'))}}
-.sam .sw{${box(F('#2a1420'),LINE)}}.sam .sw[aria-checked=true]{${box(F('#49b89d'),LINE)}}
-.sam .sw::after{${fill(F('#a98078'))}}.sam .sw[aria-checked=true]::after{${fill(F(CREAM))}}
-.sam #glow{${fill(F('#2a1420'))}position:relative;box-shadow:none}
-.sam #glow::before{content:"";position:absolute;inset:0;border-radius:50%;${fill(F(HOT))}-webkit-mask:conic-gradient(#000 var(--p),#0000 0);mask:conic-gradient(#000 var(--p),#0000 0)}
-.sam #glow.low::before{${fill(F('#ff6a55'))}}
+.sam .pick[data-a=evolve]{${box(V('#a0563a','#7c3b2a'),HOT)}}
+.sam .worn{${inkfill('#12352d',mint)}}
+.sam .sw{${box(V('#3a1c28','#20101a'),LINE)}}.sam .sw[aria-checked=true]{${box(mint,LINE)}}
+.sam .sw::after{${fill(B('#b98f86'))}}.sam .sw[aria-checked=true]::after{${fill(B(CREAM))}}
+.sam #glow{${fill(O('.5','#4a2431','#2a1420'))}position:relative;box-shadow:none}
+.sam #glow::before{content:"";position:absolute;inset:0;border-radius:50%;${fill(gold)}-webkit-mask:conic-gradient(#000 var(--p),#0000 0);mask:conic-gradient(#000 var(--p),#0000 0)}
+.sam #glow.low::before{${fill(B('#ff6a55'))}}
 .sam #glow span{${fill(O('.5','#5a2c37','#2a1420'))}position:relative}.sam #glow.low span{color:#fff1dc}
 .sam #skills button{background-color:transparent!important;background-image:conic-gradient(#14060dcc var(--c,0%),#0000 0),${O('.3','#7a4350','#3a1a27')},${F(HOT)}!important;background-size:100% 100%!important;background-origin:padding-box,padding-box,border-box!important;background-clip:padding-box,padding-box,border-box!important;border-color:transparent!important;box-shadow:none}
 .sam #skills #rope.full{${inkbox(INK,O('.3','#ffd070','#e08a2a'),HOT)}}
 .sam #relics span{border-color:transparent}
 .sam #toast{${lay([U(`<svg xmlns="${X}" width="40" height="40" preserveAspectRatio="none" viewBox="0 0 40 40"><defs><linearGradient id="g"><stop stop-color="#2a1018" stop-opacity="0"/><stop offset=".22" stop-color="#2a1018" stop-opacity=".9"/><stop offset=".78" stop-color="#2a1018" stop-opacity=".9"/><stop offset="1" stop-color="#2a1018" stop-opacity="0"/></linearGradient></defs><rect width="40" height="40" fill="url(#g)"/></svg>`)],['border-box'])}}
-.sam svg[data-s]{background:var(--l) center/100% 100% no-repeat}.sam svg[data-s]>*{display:none}
-.sam nav button[aria-current=true] svg[data-s],.sam #rope.full svg[data-s],.sam .node.max svg[data-s]{background-image:var(--d)}
-.sam #glow svg[data-s],.sam #relics svg[data-s]{background-image:var(--y)}
-.sam .pick>svg.ic[data-s]{background:var(--y) center/28px 28px no-repeat,${F('#2a1420')} 0 0/100% 100%}
+.sam canvas.k{position:relative}.sam canvas.k.lines{position:absolute;left:0;top:0}.sam canvas.kd{display:none!important}
+.sam nav button[aria-current=true] .kl,.sam #rope.full .kl{display:none!important}.sam nav button[aria-current=true] .kd,.sam #rope.full .kd{display:block!important}
+.sam .pick>canvas.k{background:#2a1420;border-radius:14px}
 .sam #title canvas{display:block;width:100%;margin:-3% 0 -5%}
 .sam .btn.alt[style*=color]{color:#ffe9e2!important}
 .sam #sheet h2,.sam #modal h2,.sam #toast,.sam #title p,.sam #coach button{color:#fff1dc}`;
 const st=document.createElement('style');st.textContent=css;document.head.append(st);
-// icons become images too, in light, dark and yellow
-const pic=(v,c)=>U(`<svg xmlns="${X}" viewBox="${v.getAttribute('viewBox')}" width="96" height="96" ${v.classList.contains('ic')?`fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`:''}>${v.innerHTML}</svg>`),
- deck=r=>{for(const v of r.querySelectorAll?.('svg.ic:not([data-s]),.chip svg:not([data-s]),.cost svg:not([data-s]),.tot svg:not([data-s])')||[]){const ic=v.classList.contains('ic');v.style.setProperty('--l',pic(v,CREAM));if(ic){v.style.setProperty('--d',pic(v,INK));v.style.setProperty('--y',pic(v,HOT))}v.dataset.s=1}};
-deck(document);new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType===1&&n.parentNode){deck(n.parentNode)}}).observe(document.body,{childList:true,subtree:true});
+// every icon is drawn on a canvas, which is never repainted
+const seen={},paint=(c,src)=>{let m=seen[src];const go=()=>{const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.drawImage(m,0,0,c.width,c.height)};if(!m){m=seen[src]=new Image();m.src='data:image/svg+xml,'+encodeURIComponent(src)}m.complete&&m.naturalWidth?go():m.addEventListener('load',go,{once:true})},
+ swap=v=>{const s=getComputedStyle(v),ic=v.classList.contains('ic'),ln=v.classList.contains('lines'),pad=ln?0:parseFloat(s.paddingLeft)||0,w=ln?v.parentNode.clientWidth:parseFloat(s.width)||24,h=ln?v.parentNode.clientHeight:parseFloat(s.height)||w,k=ln?2:3,
+  one=(col,cls)=>{const c=document.createElement('canvas'),W=w-pad*2,H=h-pad*2;c.className='k '+cls;c.width=Math.round(W*k);c.height=Math.round(H*k);c.style.cssText=`width:${w}px;height:${h}px;padding:${pad}px;display:${s.display==='inline'?'inline-block':'block'};flex:none`;c.setAttribute('aria-hidden','true');
+   const vb=v.getAttribute('viewBox');paint(c,`<svg xmlns="${X}" width="${ln?W:W*k}" height="${ln?H:H*k}" ${vb?`viewBox="${vb}"`:''} ${ic?`fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`:''}>${v.innerHTML}</svg>`);return c},
+  two=ic&&v.closest('nav,#rope'),col=v.closest('.node.max')?INK:v.closest('#glow,#relics,.pick')?HOT:CREAM;
+  v.replaceWith(...two?[one(CREAM,'kl'),one(INK,'kd')]:[one(col,ln?'lines':'')])},
+ deck=r=>{for(const v of [...r.querySelectorAll?.('svg')||[]])if(!v.closest('#title')&&!v.parentElement.closest('svg'))swap(v)};
+deck(document);new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType===1&&n.isConnected&&n.tagName!=='CANVAS')n.tagName==='svg'?swap(n):deck(n)}).observe(document.body,{childList:true,subtree:true});
 // the title is drawn on a canvas, letter by letter along the same curve
 const h=document.querySelector('#title h1'),c=document.createElement('canvas');c.width=1200;c.height=600;c.setAttribute('aria-hidden','true');
 const draw=()=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1200,600);g.scale(3,3);g.translate(0,8);g.font='900 86px Grandstander,"Trebuchet MS",sans-serif';g.textAlign='center';g.lineJoin='round';
