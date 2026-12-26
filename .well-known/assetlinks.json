@@ -1,12 +1,29 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.lennyslemonempire.game",
       "sha256_cert_fingerprints": [
         "43:AC:0E:C9:9A:2F:01:B4:A0:B1:4F:37:28:CD:25:F5:A4:26:F7:2C:7B:D7:55:56:B0:37:CF:A7:84:51:30:88",
         "F7:23:17:3B:AC:29:16:3B:CB:BC:10:64:B2:C1:E8:A7:DE:6C:69:55:E1:87:10:0A:F4:A0:05:64:74:93:1F:DF"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.beetlebelow.game",
+      "sha256_cert_fingerprints": [
+        "DE:3C:CA:62:5A:54:60:C6:83:95:8C:5B:80:A5:0A:9A:92:0B:7A:44:B5:85:83:57:D5:36:57:6A:06:0B:01:8E",
+        "04:9E:8B:FB:FA:90:E0:CE:57:23:7C:5C:D9:2B:A3:A2:C9:AB:8B:AD:14:16:C6:09:94:A3:88:0D:45:11:10:4D",
+        "8C:61:28:FD:D1:0B:3C:A9:55:65:C0:6E:D5:4F:CB:55:38:FC:30:12:41:C2:D3:67:75:BE:0C:A9:50:92:2A:1A",
+        "BA:CE:F7:A9:EB:90:A1:7C:7A:F7:0C:A5:3A:FA:3A:3A:5A:C7:20:06:71:89:E8:12:B7:41:83:26:E2:2E:80:87"
       ]
     }
   }
