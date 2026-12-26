@@ -1,8 +1,13 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.lennyslemonempire.game",
-        "sha256_cert_fingerprints": ["43:AC:0E:C9:9A:2F:01:B4:A0:B1:4F:37:28:CD:25:F5:A4:26:F7:2C:7B:D7:55:56:B0:37:CF:A7:84:51:30:88"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lennyslemonempire.game",
+      "sha256_cert_fingerprints": [
+        "43:AC:0E:C9:9A:2F:01:B4:A0:B1:4F:37:28:CD:25:F5:A4:26:F7:2C:7B:D7:55:56:B0:37:CF:A7:84:51:30:88",
+        "F7:23:17:3B:AC:29:16:3B:CB:BC:10:64:B2:C1:E8:A7:DE:6C:69:55:E1:87:10:0A:F4:A0:05:64:74:93:1F:DF"
+      ]
+    }
+  }
+]
