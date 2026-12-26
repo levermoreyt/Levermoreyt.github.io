@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Kleurtest</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+body{margin:0;padding:8px;background:#2a1420;color:#fff1dc;font:700 13px/1.2 system-ui,sans-serif}
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.c{height:46px;position:relative;border-radius:0;overflow:hidden}
+.n{color:#fff1dc;font-size:11px;margin-top:1px}
+.c>canvas,.c>img,.c>svg,.c>iframe,.c>object{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.t{display:grid;place-items:center;font-size:24px;font-weight:900}.t>span{position:relative}
+@keyframes hold{0%,100%{background-color:#ffb13d}}@keyframes holdt{0%,100%{color:#3a1608}}
+#i{font-size:11px;margin:6px 0;word-break:break-all;font-weight:500}
+</style></head><body><b>Kleurtest Beetle Below: maak een screenshot</b><div id="i"></div><div id="g"></div>
+<script>
+const Y='#ffb13d',D='#3a1608',g=document.getElementById('g');
+const cv=(f,w=64,h=64)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
+const solid=cv((x,w,h)=>{x.fillStyle=Y;x.fillRect(0,0,w,h)}).toDataURL();
+const noise=(a,b,w=256,h=256)=>cv((x)=>{x.fillStyle=a;x.fillRect(0,0,w,h);const d=x.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const n=(Math.random()-.5)*b;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0)},w,h);
+const tex=noise(Y,14).toDataURL(),jpg=noise(Y,14).toDataURL('image/jpeg',.9),dark=noise(D,10).toDataURL();
+const svg='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="${Y}"/></svg>`);
+const fr=(css,head='')=>`<!DOCTYPE html><html><head>${head}<style>html,body{margin:0;height:100%;background:${Y}}${css}</style></head><body></body></html>`.replace(/"/g,'&quot;');
+const bg=[['ref',''],['kleur',`background:${Y}`],['verloop',`background:linear-gradient(#ffc860,${Y})`],['png vlak',`background:url(${solid})`],['png korrel',`background:url(${tex})`],['jpg korrel',`background:url(${jpg})`],['svg url',`background:url("${svg}")`],['schaduw',`box-shadow:inset 0 0 0 60px ${Y}`],['oklch','background:oklch(0.815 0.147 73)'],['p3','background:color(display-p3 .96 .71 .33)'],['animatie',`animation:hold 1s infinite`],['rand',`box-sizing:border-box;border:23px solid ${Y}`],['rand png',`box-sizing:border-box;border:23px solid;border-image:url(${tex}) 30 stretch`],['filter',`background:#004ec2;filter:invert(1)`],['menging',`background:#004ec2;mix-blend-mode:difference`]];
+const add=(html,name)=>{const d=document.createElement('div');d.innerHTML=html+`<div class="n">${g.children.length} ${name}</div>`;g.append(d);return d.firstElementChild};
+for(const [n,s] of bg){const e=add(`<div class="c" style='${s}'></div>`,n);if(n==='ref')e.append(cv((x,w,h)=>{x.fillStyle=Y;x.fillRect(0,0,w,h)}))}
+add(`<div class="c"><img src="${solid}"></div>`,'img vlak');add(`<div class="c"><img src="${tex}"></div>`,'img korrel');
+add(`<div class="c"><svg><rect width="100%" height="100%" fill="${Y}"/></svg></div>`,'svg vorm');
+add(`<div class="c"><svg><image href="${tex}" width="400" height="400"/></svg></div>`,'svg img');
+add(`<div class="c"><iframe srcdoc="${fr('')}"></iframe></div>`,'frame');
+add(`<div class="c"><iframe srcdoc="${fr(':root{color-scheme:only dark}','<meta name="color-scheme" content="dark">')}"></iframe></div>`,'frame dark');
+add(`<div class="c"><object type="image/svg+xml" data="${svg.replace(/"/g,'&quot;')}"></object></div>`,'object');
+const T=(n,s,plate)=>{const e=add(`<div class="c t"><span style='${s}'>Abc</span></div>`,n);e.prepend(cv((x,w,h)=>{x.fillStyle=plate||Y;x.fillRect(0,0,w,h)}))};
+T('t gewoon',`color:${D}`);T('t vulling',`-webkit-text-fill-color:${D}`);T('t oklch','color:oklch(0.25 0.06 40)');T('t animatie','animation:holdt 1s infinite');
+T('t png',`background:url(${dark});-webkit-background-clip:text;background-clip:text;color:transparent`);T('t filter','color:#c5e9f7;filter:invert(1)');
+T('t masker',`color:transparent;text-shadow:0 0 0 ${D}`);T('t midden','color:#7a3a10');
+T('t geel','color:#ffd672','#2a1420');T('t wit','color:#fff1dc','#2a1420');T('t teal','color:#5fd0b4','#2a1420');
+T('t rood png',`background:url(${noise('#ff6a55',12).toDataURL()});-webkit-background-clip:text;background-clip:text;color:transparent`,'#2a1420');
+const m=q=>matchMedia(q).matches?1:0;document.getElementById('i').textContent=`donker=${m('(prefers-color-scheme:dark)')} licht=${m('(prefers-color-scheme:light)')} forced=${m('(forced-colors:active)')} standalone=${m('(display-mode:standalone)')} `+navigator.userAgent.replace(/^Mozilla.*?\) /,'');
+</script></body></html>
