@@ -1,0 +1,53 @@
+{
+ "id": "/beetle-below/",
+ "name": "Beetle Below",
+ "short_name": "Beetle Below",
+ "description": "Guide Tock, a tiny beetle with a lantern, down a giant hollow tree.",
+ "lang": "en",
+ "dir": "ltr",
+ "start_url": "/beetle-below/",
+ "scope": "/beetle-below/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#2a1420",
+ "theme_color": "#2a1420",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "screenshot-1.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Fighting in the Mushroom Galleries"
+  },
+  {
+   "src": "screenshot-2.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Queen Tallow"
+  }
+ ]
+}
